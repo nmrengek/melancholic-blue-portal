@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 早朝：Dawn Blue */
+  --background: #F1F5F9;
+  --foreground: #0F172A;
+  --header-bg: #F1F5F9; /* 🌟 透過させず、不透明な色を定義 */
+  --card-bg: #FFFFFF;
+  --card-border: #CBD5E1;
+  --accent: #0891B2;
+  --footer-shadow: none;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  /* 深夜：Midnight Blue */
+  --background: #020617;
+  --foreground: #E2E8F0;
+  --header-bg: #020617; /* 🌟 ここも不透明な紺 */
+  --card-bg: #0F172A;
+  --card-border: #1E293B;
+  --accent: #22D3EE;
+  --footer-shadow: 0 0 10px var(--accent);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+  min-height: 100vh;
+  margin: 0;
+  font-family: sans-serif;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.cockpit-glow {
+  transition: all 0.5s ease;
+}
+.group:hover .cockpit-glow {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 50px rgba(34, 211, 238, 0.3);
 }

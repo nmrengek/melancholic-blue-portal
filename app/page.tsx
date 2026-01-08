@@ -1,65 +1,58 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { Laptop, Building2, Sparkles, Radar, ArrowRight } from 'lucide-react';
 
 export default function Home() {
+  const categories = [
+    // newsCount を追加。0なら表示されず、1以上ならバッジが出ます
+    { href: "/app", icon: <Laptop size={28} />, title: "APP", desc: "不便を「システム」でカバーする。", newsCount: 3 },
+    { href: "/service", icon: <Building2 size={28} />, title: "SERVICE", desc: "社会を支える、新しい「仕組み」。", newsCount: 1 },
+    { href: "/art", icon: <Sparkles size={28} />, title: "ART", desc: "感性を「物語」で表現する。", newsCount: 0 },
+    { href: "/hack", icon: <Radar size={28} />, title: "HACK", desc: "「準備」で、あらゆる課題を攻略。", newsCount: 0 }
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="space-y-16 md:space-y-24">
+      <section className="mt-8 mb-16 border-l-2 border-[var(--accent)] pl-10 py-2 group/slogan transition-all duration-500">
+        <p className="text-[1.4rem] md:text-4xl font-bold leading-[1.6] tracking-tighter transition-colors duration-500">
+          頭の「記録」は、ここに預けて。<br />
+          心の「余白」を、もっと自由に。
+        </p>
+        <p className="mt-6 text-[10px] tracking-[0.4em] uppercase font-bold transition-all duration-1000 opacity-60 group-hover/slogan:opacity-100"
+           style={{ color: 'var(--accent)', textShadow: 'var(--footer-shadow)' }}>
+          A BLUEPRINT FOR YOUR EXTERNAL BRAIN.
+        </p>
+      </section>
+
+      <nav className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+        {categories.map((item) => (
+          <Link key={item.title} href={item.href} className="group block outline-none relative">
+            
+            {/* 🌟 NEWSバッジ：右上に小さく配置 */}
+            {item.newsCount > 0 && (
+              <div className="absolute -top-2 -right-2 z-20 flex h-6 w-6 items-center justify-center rounded-full bg-cyan-500 text-[10px] font-black text-slate-950 shadow-[0_0_15px_var(--accent)] animate-pulse">
+                {item.newsCount}
+              </div>
+            )}
+
+            <div className="p-8 rounded-3xl border-2 transition-all duration-500 cockpit-glow min-h-[220px] flex flex-col justify-between relative z-10"
+                 style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--card-border)' }}>
+              <div>
+                <div className="flex justify-between items-start mb-8">
+                  <h2 className="text-2xl font-bold uppercase tracking-[0.3em] group-hover:text-[var(--accent)] transition-colors duration-500">{item.title}</h2>
+                  <div className="p-2 transition-all duration-500 group-hover:drop-shadow(0 0 20px var(--accent))" style={{ color: 'var(--accent)' }}>
+                    {item.icon}
+                  </div>
+                </div>
+                <p className="text-base leading-none font-light mb-8 transition-colors duration-500 text-[var(--desc-color)]">{item.desc}</p>
+              </div>
+              <div className="flex items-center text-[10px] font-bold uppercase tracking-[0.3em] opacity-40 group-hover:opacity-100 transition-all duration-500" style={{ color: 'var(--accent)' }}>
+                <span>OPEN DASHBOARD</span>
+                <ArrowRight size={12} className="ml-1 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </div>
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }
